@@ -13,7 +13,7 @@ export interface IEditorRendererProps {
     notifyOutputChanged: () => void;
 }
 
-const toolbarString = 'undo redo | blocks | bold italic underline | fontfamily fontsize forecolor backcolor | alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | hr pagebreak | image media link | table tabledelete | tableprops tablerowprops tablecellprops | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol | code help | save';
+const toolbarString = 'undo redo | bold italic underline | fontfamily fontsize forecolor backcolor | alignleft aligncenter alignright alignjustify | table | outdent indent | bullist numlist | hr pagebreak | image media link | code | save';
 const toolbar2String = 'alignleft aligncenter alignright alignjustify | outdent indent | bullist numlist | hr pagebreak';
 const toolbar3String = 'image media link | table tabledelete | tableprops tablerowprops tablecellprops | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol | code help | save';
 
@@ -71,7 +71,7 @@ export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEdit
                 menubar: "edit view insert format tools table help",
                 plugins: TinyPlugins(),
                 toolbar:toolbarString,
-                toolbar_mode: "sliding",
+                toolbar_mode: "floating",
                 skin: false,
                 content_css: false,
                 branding: false,

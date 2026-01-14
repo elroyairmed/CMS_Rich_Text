@@ -19,7 +19,6 @@ import 'tinymce/plugins/autoresize';
 import 'tinymce/plugins/autosave';
 import 'tinymce/plugins/charmap';
 import 'tinymce/plugins/code';
-import 'tinymce/plugins/help';
 import 'tinymce/plugins/codesample';
 import 'tinymce/plugins/directionality';
 import 'tinymce/plugins/emoticons';
@@ -50,7 +49,7 @@ export function TinyPlugins(): string[] {
     return [
         'advlist', 'anchor', 'autolink', 'autoresize', 'autosave', 'charmap',
         'code', 'codesample', 'directionality', 'emoticons', 'fullscreen',
-        'help', 'image', 'importcss', 'insertdatetime', 'link', 'lists',
+        'image', 'importcss', 'insertdatetime', 'link', 'lists',
         'media', 'nonbreaking', 'pagebreak', 'preview', 'quickbars', 'save',
         'searchreplace', 'table', 'visualblocks', 'visualchars', 'wordcount'
     ];

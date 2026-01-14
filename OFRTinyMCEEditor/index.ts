@@ -1,9 +1,7 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import * as ReactDOM from "react-dom";
 import { EditorRenderer } from "./EditorRenderer";
 
-// tailored requirements
 
 export class OFRTinyMCEEditor implements ComponentFramework.ReactControl<IInputs, IOutputs> {
     private notifyOutputChanged: () => void;
