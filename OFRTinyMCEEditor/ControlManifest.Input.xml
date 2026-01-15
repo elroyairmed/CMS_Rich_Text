@@ -1,11 +1,12 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <manifest>
-  <control namespace="OFRns" constructor="OFRTinyMCEEditor" version="0.1.1" display-name-key="OFR TinyMCE Editor" description-key="Internal RTE with tables" control-type="virtual" >
+  <control namespace="OFRns" constructor="OFRTinyMCEEditor" version="0.1.2" display-name-key="OFR TinyMCE Editor" description-key="Internal RTE with tables" control-type="virtual" >
     <external-service-usage enabled="false">
     </external-service-usage>
 
     <!-- property node identifies a specific, configurable piece of data that the control expects from CDS -->
     <property name="contentHtml" display-name-key="Content HTML" description-key="HTML Content" of-type="Multiple" usage="bound" required="true" />
+    <property name="autoSaveInterval" display-name-key="Auto-save Interval" description-key="Auto-save Interval in seconds (default ot 15 seconds)" of-type="Whole.None" usage="input" required="false" />
     <!--
       Property node's of-type attribute can be of-type-groucdp attribute.
       Example:

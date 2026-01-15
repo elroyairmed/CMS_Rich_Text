@@ -1,6 +1,6 @@
 import { IInputs, IOutputs } from "./generated/ManifestTypes";
 import * as React from "react";
-import { EditorRenderer } from "./EditorRenderer";
+import { EditorRenderer, IEditorRendererProps } from "./EditorRenderer";
 
 
 export class OFRTinyMCEEditor implements ComponentFramework.ReactControl<IInputs, IOutputs> {
@@ -48,17 +48,18 @@ export class OFRTinyMCEEditor implements ComponentFramework.ReactControl<IInputs
      */
     public updateView(context: ComponentFramework.Context<IInputs>): React.ReactElement {        
         const initialContent = context.parameters.contentHtml.raw ?? "";
-        
-        return React.createElement(
-            EditorRenderer,
-            {
+        const autoSaveInterval = context.parameters.autoSaveInterval.raw ?? 30;
+
+        const editorProps: IEditorRendererProps = {
                 content: initialContent,
                 onEditorChange: this.collectContent,
                 width: context.mode.allocatedWidth,
                 height: context.mode.allocatedHeight,
-                notifyOutputChanged: this.notifyOutputChanged
-            }
-        )
+                notifyOutputChanged: this.notifyOutputChanged,
+                autoSaveInterval: autoSaveInterval > 0 ? autoSaveInterval : 15
+        }
+        
+        return React.createElement(EditorRenderer, editorProps)
     }
 
     /**

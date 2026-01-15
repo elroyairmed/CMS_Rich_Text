@@ -11,6 +11,7 @@ export interface IEditorRendererProps {
     width: number;
     height: number;
     notifyOutputChanged: () => void;
+    autoSaveInterval: number;
 }
 
 const toolbarString = 'undo redo | bold italic underline | fontfamily fontsize forecolor backcolor | alignleft aligncenter alignright alignjustify | table | outdent indent | bullist numlist | hr pagebreak | image media link | code | save';
@@ -18,10 +19,11 @@ const toolbar2String = 'alignleft aligncenter alignright alignjustify | outdent 
 const toolbar3String = 'image media link | table tabledelete | tableprops tablerowprops tablecellprops | tableinsertrowbefore tableinsertrowafter tabledeleterow | tableinsertcolbefore tableinsertcolafter tabledeletecol | code help | save';
 
 
-export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEditorChange, width, height, notifyOutputChanged }) => {
+export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEditorChange, width, height, notifyOutputChanged, autoSaveInterval }) => {
     const editorRef = React.useRef<TinyEditor | null>(null);
     const [isChanged, setIsChanged] = React.useState<boolean>(false);
     const [lastBookmark, setLastBookmark] = React.useState<TinyBookmark >();
+    const [data, setData] = React.useState<string>('');
 
 
     const resizeEditor = (height: number) => {
@@ -43,26 +45,51 @@ export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEdit
     };
 
 
+    const restoreBookmark= (editor: TinyEditor, bookmark: TinyBookmark)=>{
+        editor.selection.moveToBookmark(bookmark);
+    }
 
     React.useEffect(() => {
         
         if (editorRef.current) {
             console.log("Last Bookmark:", lastBookmark);
-            // after saving (cursor reset) we restor the last position of cursor
-            editorRef.current.selection.moveToBookmark(lastBookmark!);
+            // after saving (cursor reset) we restore the last position of cursor
+            restoreBookmark(editorRef.current,lastBookmark!);
             setIsChanged(false);
         }
-    },[content, isChanged, lastBookmark]);
+    },[content, isChanged]);
 
     React.useEffect(() => {
         // resize the Editor based on allocatedHeight from Powerapps
         resizeEditor(height);
     },[height]);
 
+    const handleKeyboardPress = (event: KeyboardEvent) =>{
+        //if(event.key !== null){
+            console.log("Key Pressed:", event.key);
+        //}
+    }
+
+    React.useEffect(() =>{
+        
+        // this code does not change the way how "save()" works, it is only trigger it
+        const saveInterval = window.setInterval(()=>{
+            if(editorRef.current?.isDirty()){
+                // fire the save() functionality
+                editorRef.current?.execCommand("mcesave");
+            }
+        },autoSaveInterval*1000)
+
+        return () =>{
+            window.clearInterval(saveInterval);
+        };
+
+    },[]);
+
     return (
         <div style={{width:`${width}px`, height: `${height}px`}}>
         <Editor
-            onInit={(_evn,editor) => editorRef.current = editor}
+            onInit={(_evn,editor) => {editorRef.current = editor; editor.setContent(content)}}
             initialValue={content}
             licenseKey="gpl"
             init={{
@@ -82,6 +109,8 @@ export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEdit
                 max_height: height -20,
                 autresize_bottom_margin: 20,
                 autoresize_overflow_padding: 10,
+                autosave_interval: "30s",
+                autosave_ask_before_unload: false,
                 font_family_formats: 'Arial=arial,helvetica; Helvetica=helvetica; Courier New=courier new,courier; Times New Roman=times new roman,times; Georgia=georgia; Verdana=verdana; Segoe UI=segoe ui,segoe;',
                 content_style:`body { font-family:Arial,Helvetica; font-size:14px; text-align: left;}`,
 
@@ -90,7 +119,8 @@ export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEdit
                     setLastBookmark(editor.selection.getBookmark(2));
                     notifyOutputChanged();
                     setIsChanged(true);
-                }
+                },
+
             }}
             onEditorChange={onEditorChange}
             onSaveContent={notifyOutputChanged}
@@ -98,4 +128,5 @@ export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEdit
         </div>
     );
 };
+
 
