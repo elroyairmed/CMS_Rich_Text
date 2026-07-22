@@ -83,7 +83,7 @@ export const EditorRenderer: React.FC<IEditorRendererProps> = ({ content, onEdit
                 autresize_bottom_margin: 20,
                 autoresize_overflow_padding: 10,
                 font_family_formats: 'Arial=arial,helvetica; Helvetica=helvetica; Courier New=courier new,courier; Times New Roman=times new roman,times; Georgia=georgia; Verdana=verdana; Segoe UI=segoe ui,segoe;',
-                content_style:`body { font-family:Arial,Helvetica; font-size:14px; text-align: left;}`,
+                content_style:`body { font-family:Arial,Helvetica; font-size:10px; text-align: left;}`,
 
                 save_onsavecallback: (editor:TinyEditor) => {
                     // keep the last curso position to be restored after save operation (save will reset the cursor)
